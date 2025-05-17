@@ -45,33 +45,74 @@ public class Game {
     return (colourArrLength == 2);
   }
 
+  // Checks both inputted colours were actual colours
+  private boolean hasInputtedValidColours(Colour choice, Colour guess) {
+    return ((choice != null) || (guess != null));
+  }
+
+  // Continues looping through user input until two valid colours are found for the choice colour
+  // and guess colour
+  private Colour[] findValidColours() {
+    // Variables to hold guess and choice colours. Array to return both values
+    Colour humanGuessColour = null;
+    Colour humanChoiceColour = null;
+    Colour[] validatedColours = {humanChoiceColour, humanGuessColour};
+
+    // Assumes inputted colours are not valid pass through loop
+    boolean validColourPicks = false;
+
+    // Continue looping until user inputs valid colours picks
+    while (!validColourPicks) {
+      // Reads input from user (Should be two colours) and removes extra spacing
+      String input = Utils.scanner.nextLine();
+
+      // Split input into choice and guess colours and remove spaces again
+      String[] colours = splitToArrayAndTrim(input.trim());
+
+      // Only continue if correct number of inputs are present. Otherwise reset
+      if (!hasValidNumColourInputs(colours.length)) {
+        // If wrong number of inputs write error
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        continue;
+      }
+
+      // Store inputted colours into variables, null if not a valid colour
+      humanChoiceColour = Colour.fromInput(colours[0]);
+      humanGuessColour = Colour.fromInput(colours[1]);
+
+      // Only continue if inputted colours are not null. Otherwise reset
+      if (!hasInputtedValidColours(humanChoiceColour, humanGuessColour)) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        continue;
+      }
+
+      // If not continue'd to next cycle colours must be valid
+      validColourPicks = true;
+    }
+
+    // Set validated colours into array
+    validatedColours[0] = humanChoiceColour;
+    validatedColours[1] = humanGuessColour;
+
+    return validatedColours;
+  }
+
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
-    currentRoundNum++; // Increment to next round in preparation
 
     // Prompt for user input
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
-    // Reads input from user (Should be two colours) and removes extra spacing
-    String input = Utils.scanner.nextLine();
-
-    // Split input into choice and guess colours and remove spaces again
-    String[] colours = splitToArrayAndTrim(input.trim());
-
-    // Only continue if correct number of inputs are present.
-    if (!hasValidNumColourInputs(colours.length)) {
-      // If wrong number of inputs write error
-      MessageCli.INVALID_HUMAN_INPUT.printMessage();
-      return;
-    }
-
-    // Store inputted colours into variables, null if not a valid colour
-    Colour humanChoiceColour = Colour.fromInput(colours[0]);
-    Colour humanGuessColour = Colour.fromInput(colours[1]);
+    // Use array for colour input validation method and set to variables
+    Colour[] choiceAndGuessColours = findValidColours();
+    Colour humanChoiceColour = choiceAndGuessColours[0];
+    Colour humanGuessColour = choiceAndGuessColours[1];
 
     // Prints the human's full move
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
+
+    currentRoundNum++; // Increment to next round after round finish
   }
 
   public void showStats() {}
