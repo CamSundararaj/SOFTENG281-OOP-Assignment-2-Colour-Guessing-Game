@@ -40,7 +40,7 @@ public class Game {
     return colourArray;
   }
 
-  // Ensures only 2 colours (choice and guess) were input
+  // Checks only 2 colours (choice and guess) were input
   private boolean hasValidNumColourInputs(int colourArrLength) {
     return (colourArrLength == 2);
   }
@@ -59,12 +59,14 @@ public class Game {
     // Split input into choice and guess colours and remove spaces again
     String[] colours = splitToArrayAndTrim(input.trim());
 
-    // Only continue if correct number of inputs are present
+    // Only continue if correct number of inputs are present.
     if (!hasValidNumColourInputs(colours.length)) {
+      // If wrong number of inputs write error
+      MessageCli.INVALID_HUMAN_INPUT.printMessage();
       return;
     }
 
-    // Store inputted colours into variables
+    // Store inputted colours into variables, null if not a valid colour
     Colour humanChoiceColour = Colour.fromInput(colours[0]);
     Colour humanGuessColour = Colour.fromInput(colours[1]);
   }
