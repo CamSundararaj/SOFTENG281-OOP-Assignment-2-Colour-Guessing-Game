@@ -97,6 +97,11 @@ public class Game {
     return validatedColours;
   }
 
+  // Finds whether the current round is a 'third' round
+  private boolean isPowerRound() {
+    return (currentRoundNum % 3 == 0);
+  }
+
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
@@ -108,6 +113,15 @@ public class Game {
     Colour[] choiceAndGuessColours = findValidColours();
     Colour humanChoiceColour = choiceAndGuessColours[0];
     Colour humanGuessColour = choiceAndGuessColours[1];
+
+    // Holds power colour for every third round
+    Colour powerColour = null;
+
+    // When power round find and print power colour
+    if (isPowerRound()) {
+      powerColour = Colour.BLUE;
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
 
     // Prints the human's full move
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
