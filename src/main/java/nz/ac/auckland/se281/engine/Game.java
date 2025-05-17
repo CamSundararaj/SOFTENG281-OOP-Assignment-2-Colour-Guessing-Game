@@ -25,6 +25,7 @@ public class Game {
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
+    currentRoundNum++; // Increment to next round
   }
 
   public void showStats() {}
