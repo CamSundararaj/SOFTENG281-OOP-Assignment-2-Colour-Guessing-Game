@@ -6,6 +6,10 @@ import nz.ac.auckland.se281.cli.MessageCli;
 public class Game {
   public static String AI_NAME = "HAL-9000";
 
+  // Tracks round numbering in a given game instance
+  private int numberOfRounds;
+  private int currentRoundNum;
+
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -13,11 +17,15 @@ public class Game {
     String namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
 
-    // Track rounds base functionality
-    MessageCli.START_ROUND.printMessage("1", numRounds);
+    // Begins round tracking fields
+    this.numberOfRounds = numRounds;
+    this.currentRoundNum = 1;
   }
 
-  public void play() {}
+  public void play() {
+    // Tracking rounds base functionality
+    MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
+  }
 
   public void showStats() {}
 }
