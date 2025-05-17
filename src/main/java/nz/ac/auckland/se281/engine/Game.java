@@ -99,7 +99,7 @@ public class Game {
 
   // Finds whether the current round is a 'third' round
   private boolean isPowerRound() {
-    return (currentRoundNum == 3);
+    return (currentRoundNum % 3 == 0);
   }
 
   public void play() {
@@ -117,7 +117,7 @@ public class Game {
     // Holds power colour for every third round
     Colour powerColour = null;
 
-    // When power round, find random power colour and print
+    // When power round, find random power colour and print every THIRD round
     if (isPowerRound()) {
       powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
