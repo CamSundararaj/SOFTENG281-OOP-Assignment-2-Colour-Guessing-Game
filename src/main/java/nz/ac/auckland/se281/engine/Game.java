@@ -9,10 +9,12 @@ public class Game {
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
-    // Adding base functionality to welcome message
-    // Get message from passed array and print welcome message
+    // Get name from passed array and print welcome message
     String namePlayer = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(namePlayer);
+
+    // Track rounds base functionality
+    MessageCli.START_ROUND.printMessage("1", numRounds);
   }
 
   public void play() {}
