@@ -2,6 +2,8 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.model.Colour;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -25,6 +27,24 @@ public class Game {
     this.currentRoundNum = 1;
   }
 
+  // Splits inputted message with 2 colours into an array as separate colour strings
+  private String[] splitToArrayAndTrim(String input) {
+    // Split input based on space separation
+    String[] colourArray = input.split(" ");
+
+    // Remove extra spaces from all colour strings
+    for (String c : colourArray) {
+      c.trim();
+    }
+
+    return colourArray;
+  }
+
+  // Ensures only 2 colours (choice and guess) were input
+  private boolean hasValidNumColourInputs(int colourArrLength) {
+    return (colourArrLength == 2);
+  }
+
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
@@ -32,6 +52,21 @@ public class Game {
 
     // Prompt for user input
     MessageCli.ASK_HUMAN_INPUT.printMessage();
+
+    // Reads input from user (Should be two colours) and removes extra spacing
+    String input = Utils.scanner.nextLine();
+
+    // Split input into choice and guess colours and remove spaces again
+    String[] colours = splitToArrayAndTrim(input.trim());
+
+    // Only continue if correct number of inputs are present
+    if (!hasValidNumColourInputs(colours.length)) {
+      return;
+    }
+
+    // Store inputted colours into variables
+    Colour humanChoiceColour = Colour.fromInput(colours[0]);
+    Colour humanGuessColour = Colour.fromInput(colours[1]);
   }
 
   public void showStats() {}
