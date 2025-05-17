@@ -69,6 +69,9 @@ public class Game {
     // Store inputted colours into variables, null if not a valid colour
     Colour humanChoiceColour = Colour.fromInput(colours[0]);
     Colour humanGuessColour = Colour.fromInput(colours[1]);
+
+    // Prints the human's full move
+    MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
   }
 
   public void showStats() {}
