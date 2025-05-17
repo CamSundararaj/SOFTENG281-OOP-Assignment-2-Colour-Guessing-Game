@@ -63,6 +63,9 @@ public class Game {
 
     // Continue looping until user inputs valid colours picks
     while (!validColourPicks) {
+      // Prompt for user input
+      MessageCli.ASK_HUMAN_INPUT.printMessage();
+
       // Reads input from user (Should be two colours) and removes extra spacing
       String input = Utils.scanner.nextLine();
 
@@ -105,9 +108,6 @@ public class Game {
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
-
-    // Prompt for user input
-    MessageCli.ASK_HUMAN_INPUT.printMessage();
 
     // Use array for colour input validation method and set to variables
     Colour[] choiceAndGuessColours = findValidColours();
