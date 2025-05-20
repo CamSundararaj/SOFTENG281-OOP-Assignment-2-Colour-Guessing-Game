@@ -114,15 +114,25 @@ public class Game {
 
   // Compares human and ai choice and guess colours and determines point allocation
   private void scoreUpdate(Colour humanChoice, Colour humanGuess, Colour aiChoice, Colour aiGuess) {
+    // Holds how many points were won in this given round
+    int aiNumEarntPoints = 0;
+    int humanNumEarntPoints = 0;
+
     // Check if Ai guessed correctly
     if (aiGuess.equals(humanChoice)) {
       aiNumPoints++;
+      aiNumEarntPoints++;
     }
 
     // Check if Human guessed correctly
     if (humanGuess.equals(aiChoice)) {
       humanNumPoints++;
+      humanNumEarntPoints++;
     }
+
+    // Output end of round info for human
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, humanNumEarntPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiNumEarntPoints);
   }
 
   public void play() {
@@ -154,12 +164,8 @@ public class Game {
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChoiceColour, aiGuessColour);
 
-    // Update scores
+    // Update scores and output round info
     scoreUpdate(humanChoiceColour, humanGuessColour, aiChoiceColour, aiGuessColour);
-
-    // Output end of round info for human
-    MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, humanNumPoints);
-    MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiNumPoints);
 
     currentRoundNum++; // Increment to next round after round finish
   }
