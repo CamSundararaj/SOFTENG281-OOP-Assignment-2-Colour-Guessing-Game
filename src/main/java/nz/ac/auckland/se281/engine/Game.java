@@ -246,6 +246,9 @@ public class Game {
       } else {
         MessageCli.PRINT_TIE_GAME.printMessage(); // Human and Ai tie
       }
+
+      // Reset game, no more rounds can be played
+      numberOfRounds = 0;
     }
   }
 }
