@@ -15,6 +15,9 @@ public class Game {
   private int numberOfRounds;
   private int currentRoundNum;
 
+  private int humanNumPoints;
+  private int aiNumPoints;
+
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
@@ -25,6 +28,10 @@ public class Game {
     // Begins round tracking fields
     this.numberOfRounds = numRounds;
     this.currentRoundNum = 1;
+
+    // Set baseline 0 points for both players at start of new game
+    humanNumPoints = 0;
+    aiNumPoints = 0;
   }
 
   // Splits inputted message with 2 colours into an array as separate colour strings
@@ -113,9 +120,9 @@ public class Game {
     EasyAi aiGameDiff = new EasyAi();
 
     // Use array for colour input validation method and set to variables
-    Colour[] choiceAndGuessColours = findValidColours();
-    Colour humanChoiceColour = choiceAndGuessColours[0];
-    Colour humanGuessColour = choiceAndGuessColours[1];
+    Colour[] humanChoiceAndGuessColours = findValidColours();
+    Colour humanChoiceColour = humanChoiceAndGuessColours[0];
+    Colour humanGuessColour = humanChoiceAndGuessColours[1];
 
     // Holds power colour for every third round
     Colour powerColour = null;
@@ -132,6 +139,14 @@ public class Game {
     // Print the Ai's move base code
     MessageCli.PRINT_INFO_MOVE.printMessage(
         AI_NAME, aiGameDiff.getAiChoiceColour(), aiGameDiff.getAiGuessColour());
+
+    // Assume human wins and ai loses round
+    humanNumPoints = 1;
+    aiNumPoints = 0;
+
+    // Output end of round info for human
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, humanNumPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiNumPoints);
 
     currentRoundNum++; // Increment to next round after round finish
   }
