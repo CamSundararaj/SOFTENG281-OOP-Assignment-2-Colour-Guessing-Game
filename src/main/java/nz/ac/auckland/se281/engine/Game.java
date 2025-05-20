@@ -218,5 +218,9 @@ public class Game {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
     }
+
+    // Print players' points
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, humanNumPoints);
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiNumPoints);
   }
 }
