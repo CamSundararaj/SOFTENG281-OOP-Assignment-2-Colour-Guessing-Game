@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class HardAi implements AiGameDifficulty {
+public class HardAi extends AiGameDifficulty {
   // Hard Ai uses 3 strategies
   private RandomStrategy randomStrategy;
   private AvoidLastStrategy avoidLastStrategy;
@@ -10,11 +10,6 @@ public class HardAi implements AiGameDifficulty {
   public HardAi() {
     randomStrategy = new RandomStrategy();
     avoidLastStrategy = new AvoidLastStrategy();
-  }
-
-  // Ai's own choice is always random
-  public Colour getAiChoiceColour() {
-    return Colour.getRandomColourForAi();
   }
 
   // Hard Ai uses 3 strategies in guessing colours

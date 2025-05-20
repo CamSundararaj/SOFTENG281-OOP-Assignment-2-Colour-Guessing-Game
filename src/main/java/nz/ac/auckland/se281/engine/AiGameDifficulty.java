@@ -2,9 +2,12 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-// All Ai difficulties must choose a choice colour and guess colour
-public interface AiGameDifficulty {
-  Colour getAiChoiceColour();
+// All Ai difficulties choose their colour randomly, and guess on given strategy
+public abstract class AiGameDifficulty {
+  // Returns Ai's random colour pick same across all difficulties
+  public Colour getAiChoiceColour() {
+    return Colour.getRandomColourForAi();
+  }
 
-  Colour getAiGuessColour(int numRound);
+  public abstract Colour getAiGuessColour(int numRound);
 }

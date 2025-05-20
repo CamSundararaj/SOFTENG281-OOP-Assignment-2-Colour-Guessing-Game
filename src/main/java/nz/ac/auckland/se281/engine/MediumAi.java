@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class MediumAi implements AiGameDifficulty {
+public class MediumAi extends AiGameDifficulty {
   // Medium Ai uses 2 strategies
   private RandomStrategy randomStrategy;
   private AvoidLastStrategy avoidLastStrategy;
@@ -15,11 +15,6 @@ public class MediumAi implements AiGameDifficulty {
   // Game can set which colour that the avoid last strategy should avoid
   public void updateAvoidLastColour(Colour mostRecentHumanChoiceColour) {
     avoidLastStrategy.setLastHumanChoice(mostRecentHumanChoiceColour);
-  }
-
-  public Colour getAiChoiceColour() {
-    // Ai choice is still random
-    return Colour.getRandomColourForAi();
   }
 
   public Colour getAiGuessColour(int numRound) {
