@@ -13,6 +13,6 @@ public class AvoidLastStrategy {
 
   public Colour decideNextAiGuess() {
     // Returns ai guess that excludes the human's most recent choice
-    return Colour.getRandomColourExcluding(Colour.RED);
+    return Colour.getRandomColourExcluding(lastHumanChoice);
   }
 }

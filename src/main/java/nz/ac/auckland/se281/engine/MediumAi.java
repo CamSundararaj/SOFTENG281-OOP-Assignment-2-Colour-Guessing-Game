@@ -12,6 +12,11 @@ public class MediumAi implements AiGameDifficulty {
     this.avoidLastStrategy = new AvoidLastStrategy();
   }
 
+  // Game can set which colour that the avoid least strategy should avoid
+  public void updateAvoidLastColour(Colour mostRecentHumanChoiceColour) {
+    avoidLastStrategy.setLastHumanChoice(mostRecentHumanChoiceColour);
+  }
+
   public Colour getAiChoiceColour() {
     // Ai choice is still random
     return Colour.getRandomColourForAi();

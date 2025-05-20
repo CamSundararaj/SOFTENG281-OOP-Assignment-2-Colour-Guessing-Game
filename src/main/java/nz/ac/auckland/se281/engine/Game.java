@@ -190,6 +190,11 @@ public class Game {
     // Update scores and output round info. Handles Power Colour cases too
     scoreUpdate(humanChoiceColour, humanGuessColour, aiChoiceColour, aiGuessColour, powerColour);
 
+    // Medium Ai needs most recent human guess for avoid last method
+    if (gameAi instanceof MediumAi) {
+      ((MediumAi) gameAi).updateAvoidLastColour(humanChoiceColour);
+    }
+
     currentRoundNum++; // Increment to next round after round finish
   }
 
