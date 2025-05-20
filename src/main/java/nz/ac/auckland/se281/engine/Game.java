@@ -119,24 +119,31 @@ public class Game {
     int aiNumEarntPoints = 0;
     int humanNumEarntPoints = 0;
 
-    // Check if Ai guessed correctly
+    // Adds up Ai's earnt points for given round
     if (aiGuess.equals(humanChoice)) {
-      aiNumPoints++;
       aiNumEarntPoints++;
+
+      // If Ai guessed correctly, compare to power colour on power rounds
+      if (isPowerRound() && aiGuess.equals(powerColour)) {
+        // Earn 2 extra points on correct power round guess
+        aiNumEarntPoints += 2;
+      }
     }
 
-    // Adds human's earnt points for given round
+    // Adds up human's earnt points for given round
     if (humanGuess.equals(aiChoice)) {
       humanNumEarntPoints++;
 
       // If human guessed correctly, compare to power colour on power rounds
       if (isPowerRound() && humanGuess.equals(powerColour)) {
+        // Earn 2 extra points on correct power round guess
         humanNumEarntPoints += 2;
       }
     }
 
     // Adds earnt points to total
     humanNumPoints += humanNumEarntPoints;
+    aiNumPoints += aiNumEarntPoints;
 
     // Output end of round info for human
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, humanNumEarntPoints);
