@@ -7,17 +7,20 @@ public class HardAi extends AiGameDifficulty {
   private RandomStrategy randomStrategy;
   private AvoidLastStrategy avoidLastStrategy;
   private LeastUsedStrategy leastUsedStrategy;
+  private boolean wonLast;
 
   public HardAi() {
     randomStrategy = new RandomStrategy();
     avoidLastStrategy = new AvoidLastStrategy();
     leastUsedStrategy = new LeastUsedStrategy();
+    wonLast = false;
   }
 
   // Game can set which colour that the avoid last strategy should avoid
-  public void updateAvoidLastColourAndLeastUsedColour(Colour mostRecentHumanChoiceColour) {
+  public void updateHardStratInfo(Colour mostRecentHumanChoiceColour, boolean aiWon) {
     avoidLastStrategy.setLastHumanChoice(mostRecentHumanChoiceColour);
     leastUsedStrategy.incrementColCount(mostRecentHumanChoiceColour);
+    wonLast = aiWon;
   }
 
   // Hard Ai uses 3 strategies in guessing colours
@@ -27,7 +30,6 @@ public class HardAi extends AiGameDifficulty {
       setStrategy(randomStrategy);
     } else if (numRound == 3) {
       // Round 3 uses least used strategy then changes dynamically thereafter
-      // Default Red used will change to strategy
       setStrategy(leastUsedStrategy);
     } else {
       // Default Red used will change to strategy

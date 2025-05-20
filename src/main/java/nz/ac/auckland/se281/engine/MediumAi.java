@@ -13,7 +13,7 @@ public class MediumAi extends AiGameDifficulty {
   }
 
   // Game can set which colour that the avoid last strategy should avoid
-  public void updateAvoidLastColour(Colour mostRecentHumanChoiceColour) {
+  public void updateMediumStratInfo(Colour mostRecentHumanChoiceColour) {
     avoidLastStrategy.setLastHumanChoice(mostRecentHumanChoiceColour);
   }
 
