@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class EasyAi {
+public class EasyAi implements AiGameDifficulty {
   // Easy Ai only works on the random strategy
   private RandomStrategy randomStrategy;
 

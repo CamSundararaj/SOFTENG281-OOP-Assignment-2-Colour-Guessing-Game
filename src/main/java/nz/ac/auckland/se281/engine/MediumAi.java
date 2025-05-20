@@ -2,7 +2,7 @@ package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class MediumAi {
+public class MediumAi implements AiGameDifficulty {
   // Medium Ai uses 2 strategies
   private RandomStrategy randomStrategy;
   private AvoidLastStrategy avoidLastStrategy;
