@@ -9,5 +9,6 @@ public abstract class AiGameDifficulty {
     return Colour.getRandomColourForAi();
   }
 
+  // Ai guess is made depending on the strategy of the given difficulty on a given round
   public abstract Colour getAiGuessColour(int numRound);
 }

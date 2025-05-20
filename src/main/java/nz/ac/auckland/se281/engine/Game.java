@@ -37,14 +37,8 @@ public class Game {
     humanNumPoints = 0;
     aiNumPoints = 0;
 
-    // Creates gameAi depending on inputted difficulty
-    if (difficulty.equals(Difficulty.EASY)) {
-      gameAi = new EasyAi();
-    } else if (difficulty.equals(Difficulty.MEDIUM)) {
-      gameAi = new MediumAi();
-    } else if (difficulty.equals(Difficulty.HARD)) {
-      gameAi = new HardAi();
-    }
+    // Creates gameAi depending on inputted difficulty using factory design pattern
+    gameAi = DifficultyFactory.createAiDifficulty(difficulty);
   }
 
   // Splits inputted message with 2 colours into an array as separate colour strings
