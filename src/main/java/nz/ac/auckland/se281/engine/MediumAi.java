@@ -17,6 +17,8 @@ public class MediumAi extends AiGameDifficulty {
     avoidLastStrategy.setLastHumanChoice(mostRecentHumanChoiceColour);
   }
 
+  // Implements Medium ai strategy changes
+  @Override
   public Colour getAiGuessColour(int numRound) {
     // Round 1 is random strategy, every subsequent round is avoid last strategy
     if (numRound == 1) {

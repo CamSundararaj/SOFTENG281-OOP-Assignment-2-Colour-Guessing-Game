@@ -13,6 +13,7 @@ public class HardAi extends AiGameDifficulty {
   }
 
   // Hard Ai uses 3 strategies in guessing colours
+  @Override
   public Colour getAiGuessColour(int numRound) {
     if (numRound <= 2) {
       return randomStrategy.decideNextAiGuess();
