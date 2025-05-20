@@ -1081,6 +1081,11 @@ public class MainTest {
     }
 
     @Test
-    public void yourtest() throws Exception {}
+    public void TCam_01_test() throws Exception {
+      Utils.randomAi = new Random(94398473);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(NEW_GAME + " EASY 8", "KittyCam", PLAY, "R GrEeN");
+      assertContains(WELCOME_PLAYER.getMessage("KittyCam"));
+    }
   }
 }

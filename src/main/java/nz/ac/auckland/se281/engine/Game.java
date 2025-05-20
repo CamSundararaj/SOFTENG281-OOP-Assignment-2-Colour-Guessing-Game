@@ -162,6 +162,11 @@ public class Game {
     return (numberOfRounds != 0);
   }
 
+  // Checks if game has finished as incremented round number will be higher than max
+  private boolean gameHasFinished() {
+    return (currentRoundNum > numberOfRounds);
+  }
+
   public void play() {
     // If no game is running, print error no input prompt shows and end function
     if (!currentGameRunning()) {
@@ -210,6 +215,11 @@ public class Game {
     }
 
     currentRoundNum++; // Increment to next round after round finish
+
+    // Output Summary if it was final round
+    if (gameHasFinished()) {
+      showStats();
+    }
   }
 
   public void showStats() {
@@ -222,5 +232,16 @@ public class Game {
     // Print players' points
     MessageCli.PRINT_PLAYER_POINTS.printMessage(namePlayer, humanNumPoints);
     MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiNumPoints);
+
+    // If summary was called from game ending
+    if (gameHasFinished()) {
+      // Print game is over
+      MessageCli.PRINT_END_GAME.printMessage();
+
+      // Print winner of game by point comparison
+      if (humanNumPoints > aiNumPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+      }
+    }
   }
 }
