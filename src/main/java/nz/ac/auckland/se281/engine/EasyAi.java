@@ -3,13 +3,13 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.model.Colour;
 
 public class EasyAi {
-  // Returns Ai's colour pick
+  // Returns Ai's random colour pick
   public Colour getAiChoiceColour() {
-    return Colour.BLUE;
+    return Colour.getRandomColourForAi();
   }
 
-  // Returns Ai's guess on player's pick
+  // Returns Ai's random guess on player's pick
   public Colour getAiGuessColour() {
-    return Colour.RED;
+    return Colour.getRandomColourForAi();
   }
 }

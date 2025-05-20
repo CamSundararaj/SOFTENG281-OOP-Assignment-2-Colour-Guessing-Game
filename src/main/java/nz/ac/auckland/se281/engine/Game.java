@@ -109,7 +109,7 @@ public class Game {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
 
-    // Create Ai to play against
+    // Create easy Ai to play against that plays randomly
     EasyAi aiGameDiff = new EasyAi();
 
     // Use array for colour input validation method and set to variables
