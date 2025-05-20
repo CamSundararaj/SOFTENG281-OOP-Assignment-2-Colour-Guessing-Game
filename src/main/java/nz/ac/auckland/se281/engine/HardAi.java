@@ -23,6 +23,15 @@ public class HardAi extends AiGameDifficulty {
     wonLast = aiWon;
   }
 
+  // Toggle between Avoid last and least used strategies
+  private void switchStrategy() {
+    if (currentStrategy instanceof LeastUsedStrategy) {
+      setStrategy(avoidLastStrategy);
+    } else {
+      setStrategy(leastUsedStrategy);
+    }
+  }
+
   // Hard Ai uses 3 strategies in guessing colours
   @Override
   public Colour getAiGuessColour(int numRound) {
@@ -31,9 +40,9 @@ public class HardAi extends AiGameDifficulty {
     } else if (numRound == 3) {
       // Round 3 uses least used strategy then changes dynamically thereafter
       setStrategy(leastUsedStrategy);
-    } else {
-      // Default Red used will change to strategy
-      return Colour.RED;
+    } else if (!wonLast) {
+      // If lost previously toggle to other strategy. Between Avoid last and Least used
+      switchStrategy();
     }
 
     return currentStrategy.decideNextAiGuess();
