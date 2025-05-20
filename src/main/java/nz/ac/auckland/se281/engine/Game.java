@@ -112,6 +112,19 @@ public class Game {
     return (currentRoundNum % 3 == 0);
   }
 
+  // Compares human and ai choice and guess colours and determines point allocation
+  private void scoreUpdate(Colour humanChoice, Colour humanGuess, Colour aiChoice, Colour aiGuess) {
+    // Check if Ai guessed correctly
+    if (aiGuess.equals(humanChoice)) {
+      aiNumPoints++;
+    }
+
+    // Check if Human guessed correctly
+    if (humanGuess.equals(aiChoice)) {
+      humanNumPoints++;
+    }
+  }
+
   public void play() {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
@@ -119,10 +132,14 @@ public class Game {
     // Create easy Ai to play against that plays randomly
     EasyAi aiGameDiff = new EasyAi();
 
-    // Use array for colour input validation method and set to variables
+    // Use array for human colour input validation method and set to variables
     Colour[] humanChoiceAndGuessColours = findValidColours();
     Colour humanChoiceColour = humanChoiceAndGuessColours[0];
     Colour humanGuessColour = humanChoiceAndGuessColours[1];
+
+    // Get Ai colours picks
+    Colour aiChoiceColour = aiGameDiff.getAiChoiceColour();
+    Colour aiGuessColour = aiGameDiff.getAiGuessColour();
 
     // Holds power colour for every third round
     Colour powerColour = null;
@@ -133,16 +150,12 @@ public class Game {
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
 
-    // Prints the human's full move
+    // Prints the both player's full move
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChoiceColour, aiGuessColour);
 
-    // Print the Ai's move base code
-    MessageCli.PRINT_INFO_MOVE.printMessage(
-        AI_NAME, aiGameDiff.getAiChoiceColour(), aiGameDiff.getAiGuessColour());
-
-    // Assume human wins and ai loses round
-    humanNumPoints = 1;
-    aiNumPoints = 0;
+    // Update scores
+    scoreUpdate(humanChoiceColour, humanGuessColour, aiChoiceColour, aiGuessColour);
 
     // Output end of round info for human
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(namePlayer, humanNumPoints);
