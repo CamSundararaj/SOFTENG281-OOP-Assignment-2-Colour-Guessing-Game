@@ -243,6 +243,8 @@ public class Game {
         MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer); // Human wins
       } else if (aiNumPoints > humanNumPoints) {
         MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME); // Ai wins
+      } else {
+        MessageCli.PRINT_TIE_GAME.printMessage(); // Human and Ai tie
       }
     }
   }
