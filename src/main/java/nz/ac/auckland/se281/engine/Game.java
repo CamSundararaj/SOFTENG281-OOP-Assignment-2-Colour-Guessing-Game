@@ -22,8 +22,6 @@ public class Game {
   // Holds ai difficult model for given game
   private AiGameDifficulty gameAi;
 
-  public Game() {}
-
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     // Get name from passed array and print welcome message
     namePlayer = options[0];
