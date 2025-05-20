@@ -15,8 +15,12 @@ public class Game {
   private int numberOfRounds;
   private int currentRoundNum;
 
+  // Keep track of player scores
   private int humanNumPoints;
   private int aiNumPoints;
+
+  // Holds ai difficult model for given game
+  private AiGameDifficulty gameAi;
 
   public Game() {}
 
@@ -32,6 +36,13 @@ public class Game {
     // Set baseline 0 points for both players at start of new game
     humanNumPoints = 0;
     aiNumPoints = 0;
+
+    // Creates gameAi depending on inputted difficulty
+    if (difficulty.equals(Difficulty.EASY)) {
+      gameAi = new EasyAi();
+    } else {
+      gameAi = new MediumAi();
+    }
   }
 
   // Splits inputted message with 2 colours into an array as separate colour strings
@@ -154,17 +165,14 @@ public class Game {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
 
-    // Create easy Ai to play against that plays randomly
-    EasyAi aiGameDiff = new EasyAi();
-
     // Use array for human colour input validation method and set to variables
     Colour[] humanChoiceAndGuessColours = findValidColours();
     Colour humanChoiceColour = humanChoiceAndGuessColours[0];
     Colour humanGuessColour = humanChoiceAndGuessColours[1];
 
     // Get Ai colours picks
-    Colour aiChoiceColour = aiGameDiff.getAiChoiceColour();
-    Colour aiGuessColour = aiGameDiff.getAiGuessColour();
+    Colour aiChoiceColour = gameAi.getAiChoiceColour();
+    Colour aiGuessColour = gameAi.getAiGuessColour(currentRoundNum);
 
     // Holds power colour for every third round
     Colour powerColour = null;

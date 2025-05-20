@@ -16,7 +16,7 @@ public class EasyAi implements AiGameDifficulty {
   }
 
   // Returns Ai's random strategy guess on player's pick
-  public Colour getAiGuessColour() {
+  public Colour getAiGuessColour(int numRound) {
     return randomStrategy.decideNextAiGuess();
   }
 }
