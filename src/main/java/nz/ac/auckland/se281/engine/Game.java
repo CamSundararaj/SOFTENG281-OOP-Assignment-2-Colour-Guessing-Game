@@ -187,8 +187,11 @@ public class Game {
     scoreUpdate(humanChoiceColour, humanGuessColour, aiChoiceColour, aiGuessColour, powerColour);
 
     // Medium Ai needs most recent human guess for avoid last method
+    // Large Ai needs most recent human guess for least used method as well
     if (gameAi instanceof MediumAi) {
       ((MediumAi) gameAi).updateAvoidLastColour(humanChoiceColour);
+    } else if (gameAi instanceof HardAi) {
+      ((HardAi) gameAi).updateAvoidLastColourAndLeastUsedColour(humanChoiceColour);
     }
 
     currentRoundNum++; // Increment to next round after round finish

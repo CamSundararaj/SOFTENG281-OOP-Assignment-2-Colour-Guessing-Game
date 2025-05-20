@@ -34,6 +34,19 @@ public class LeastUsedStrategy implements Strategy {
     return lowestIndex;
   }
 
+  // Update respective colour count depending on human's last choice colour
+  public void incrementColCount(Colour col) {
+    if (col.equals(Colour.RED)) {
+      colourCount[0]++;
+    } else if (col.equals(Colour.GREEN)) {
+      colourCount[1]++;
+    } else if (col.equals(Colour.BLUE)) {
+      colourCount[2]++;
+    } else if (col.equals(Colour.YELLOW)) {
+      colourCount[3]++;
+    }
+  }
+
   // Returns whatever colour the human has picked the fewest number of times
   @Override
   public Colour decideNextAiGuess() {
