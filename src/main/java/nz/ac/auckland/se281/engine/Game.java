@@ -240,7 +240,9 @@ public class Game {
 
       // Print winner of game by point comparison
       if (humanNumPoints > aiNumPoints) {
-        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer);
+        MessageCli.PRINT_WINNER_GAME.printMessage(namePlayer); // Human wins
+      } else if (aiNumPoints > humanNumPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME); // Ai wins
       }
     }
   }
