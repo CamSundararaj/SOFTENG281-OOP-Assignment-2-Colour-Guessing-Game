@@ -109,6 +109,9 @@ public class Game {
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
 
+    // Create Ai to play against
+    EasyAi aiGameDiff = new EasyAi();
+
     // Use array for colour input validation method and set to variables
     Colour[] choiceAndGuessColours = findValidColours();
     Colour humanChoiceColour = choiceAndGuessColours[0];
@@ -127,7 +130,8 @@ public class Game {
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
 
     // Print the Ai's move base code
-    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, Colour.BLUE, Colour.RED);
+    MessageCli.PRINT_INFO_MOVE.printMessage(
+        AI_NAME, aiGameDiff.getAiChoiceColour(), aiGameDiff.getAiGuessColour());
 
     currentRoundNum++; // Increment to next round after round finish
   }
