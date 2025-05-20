@@ -126,6 +126,9 @@ public class Game {
     // Prints the human's full move
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
 
+    // Print the Ai's move base code
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, Colour.BLUE, Colour.RED);
+
     currentRoundNum++; // Increment to next round after round finish
   }
 
