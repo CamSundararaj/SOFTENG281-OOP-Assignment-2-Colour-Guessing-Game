@@ -179,7 +179,7 @@ public class Game {
     MessageCli.PRINT_INFO_MOVE.printMessage(namePlayer, humanChoiceColour, humanGuessColour);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiChoiceColour, aiGuessColour);
 
-    // Update scores and output round info
+    // Update scores and output round info. Handles Power Colour cases too
     scoreUpdate(humanChoiceColour, humanGuessColour, aiChoiceColour, aiGuessColour, powerColour);
 
     currentRoundNum++; // Increment to next round after round finish
