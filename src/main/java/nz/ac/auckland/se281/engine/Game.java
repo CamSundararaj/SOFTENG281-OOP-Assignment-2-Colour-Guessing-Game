@@ -40,8 +40,10 @@ public class Game {
     // Creates gameAi depending on inputted difficulty
     if (difficulty.equals(Difficulty.EASY)) {
       gameAi = new EasyAi();
-    } else {
+    } else if (difficulty.equals(Difficulty.MEDIUM)) {
       gameAi = new MediumAi();
+    } else if (difficulty.equals(Difficulty.HARD)) {
+      gameAi = new HardAi();
     }
   }
 
