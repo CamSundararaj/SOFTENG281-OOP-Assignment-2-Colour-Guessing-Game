@@ -36,6 +36,7 @@ public class HardAi extends AiGameDifficulty {
   @Override
   public Colour getAiGuessColour(int numRound) {
     if (numRound <= 2) {
+      // First 2 rounds use random strategy
       setStrategy(randomStrategy);
     } else if (numRound == 3) {
       // Round 3 uses least used strategy then changes dynamically thereafter

@@ -12,7 +12,7 @@ public class Game {
   private String namePlayer;
 
   // Tracks round numbering in a given game instance
-  private int numberOfRounds;
+  private int numberOfRounds = 0;
   private int currentRoundNum;
 
   // Keep track of player scores
@@ -157,7 +157,18 @@ public class Game {
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiNumEarntPoints);
   }
 
+  // If the game has started there is a non-zero round number
+  private boolean currentGameRunning() {
+    return (numberOfRounds != 0);
+  }
+
   public void play() {
+    // If no game is running, print error no input prompt shows
+    if (!currentGameRunning()) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+
     // Tracking rounds base functionality
     MessageCli.START_ROUND.printMessage(currentRoundNum, numberOfRounds);
 
