@@ -163,7 +163,7 @@ public class Game {
   }
 
   public void play() {
-    // If no game is running, print error no input prompt shows
+    // If no game is running, print error no input prompt shows and end function
     if (!currentGameRunning()) {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
@@ -212,5 +212,11 @@ public class Game {
     currentRoundNum++; // Increment to next round after round finish
   }
 
-  public void showStats() {}
+  public void showStats() {
+    // If no game is running, print error no stats to show and end function
+    if (!currentGameRunning()) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+  }
 }
