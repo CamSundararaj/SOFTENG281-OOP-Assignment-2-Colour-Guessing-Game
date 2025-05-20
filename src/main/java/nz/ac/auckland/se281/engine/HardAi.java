@@ -24,14 +24,16 @@ public class HardAi extends AiGameDifficulty {
   @Override
   public Colour getAiGuessColour(int numRound) {
     if (numRound <= 2) {
-      return randomStrategy.decideNextAiGuess();
+      setStrategy(randomStrategy);
     } else if (numRound == 3) {
       // Round 3 uses least used strategy then changes dynamically thereafter
       // Default Red used will change to strategy
-      return leastUsedStrategy.decideNextAiGuess();
+      setStrategy(leastUsedStrategy);
     } else {
       // Default Red used will change to strategy
       return Colour.RED;
     }
+
+    return currentStrategy.decideNextAiGuess();
   }
 }

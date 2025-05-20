@@ -13,6 +13,8 @@ public class EasyAi extends AiGameDifficulty {
   // Returns Ai's random strategy guess on player's pick
   @Override
   public Colour getAiGuessColour(int numRound) {
-    return randomStrategy.decideNextAiGuess();
+    setStrategy(randomStrategy);
+
+    return currentStrategy.decideNextAiGuess();
   }
 }

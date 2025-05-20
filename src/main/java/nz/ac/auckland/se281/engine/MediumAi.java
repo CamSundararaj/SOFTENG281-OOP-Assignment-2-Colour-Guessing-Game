@@ -22,9 +22,11 @@ public class MediumAi extends AiGameDifficulty {
   public Colour getAiGuessColour(int numRound) {
     // Round 1 is random strategy, every subsequent round is avoid last strategy
     if (numRound == 1) {
-      return randomStrategy.decideNextAiGuess();
+      setStrategy(randomStrategy);
     } else {
-      return avoidLastStrategy.decideNextAiGuess();
+      setStrategy(avoidLastStrategy);
     }
+
+    return currentStrategy.decideNextAiGuess();
   }
 }
