@@ -18,7 +18,8 @@ import org.junit.runners.Suite.SuiteClasses;
   MainTest.Task2.class,
   MainTest.Task3.class,
   MainTest.Task4.class,
-  MainTest.Task5.class
+  MainTest.Task5.class,
+  MainTest.YourTests.class
 })
 public class MainTest {
 
@@ -1084,8 +1085,139 @@ public class MainTest {
     public void TCam_01_test() throws Exception {
       Utils.randomAi = new Random(94398473);
       Utils.randomPowerNumber = new Random(1);
-      runCommands(NEW_GAME + " EASY 8", "KittyCam", PLAY, "R GrEeN");
-      assertContains(WELCOME_PLAYER.getMessage("KittyCam"));
+      runCommands(NEW_GAME + " EASY 8", "JeanLucPicard", PLAY, "R GrEeN");
+      assertContains(WELCOME_PLAYER.getMessage("JeanLucPicard"));
+    }
+
+    @Test
+    public void TCam_02_test() throws Exception {
+      Utils.randomAi = new Random(4444);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " hard 6", //
+          "Keqing",
+          PLAY,
+          "G R",
+          PLAY,
+          "R G",
+          PLAY,
+          "B Y",
+          PLAY,
+          "YeLLOW Y",
+          PLAY,
+          "G Red",
+          PLAY,
+          "GrEEN gReEn",
+          SHOW_STATS);
+
+      // Round 1
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "RED"), 1);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 1), 1);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 0), 1);
+
+      // Round 2
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "GREEN"), 2);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 0), 2);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 0), 2);
+
+      // Round 3
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "BLUE"), 3);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Keqing", "BLUE", "YELLOW"), 3);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 3), 3);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 1), 3);
+
+      // Round 4
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "YELLOW"), 4);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Keqing", "YELLOW", "YELLOW"), 4);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 1), 4);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 0), 4);
+
+      // Round 5
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "RED"), 5);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Keqing", "GREEN", "RED"), 5);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 0), 5);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 1), 5);
+
+      // Round 6
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Keqing", "GREEN", "GREEN"), 6);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 0), 6);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Keqing", 1), 6);
+
+      // Game over messages
+      assertContains(PRINT_END_GAME.getMessage());
+      assertContains(PRINT_PLAYER_POINTS.getMessage("Keqing", 4));
+      assertContains(PRINT_PLAYER_POINTS.getMessage(AI_NAME, 4));
+
+      assertContains(PRINT_TIE_GAME.getMessage());
+
+      // Error no game
+      assertContains(GAME_NOT_STARTED.getMessage());
+    }
+
+    @Test
+    public void TCam_03_test() throws Exception {
+      Utils.randomAi = new Random(4444);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " hard 6", //
+          "Venti",
+          PLAY,
+          "G y",
+          PLAY,
+          "g b",
+          PLAY,
+          "r b",
+          PLAY,
+          "b RED",
+          PLAY,
+          "Y Green",
+          PLAY,
+          "Red y",
+          PLAY);
+
+      // Round 1
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "RED"), 1);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 0), 1);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 0), 1);
+
+      // Round 2
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "GREEN"), 2);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 1), 2);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 1), 2);
+
+      // Round 3
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Venti", "RED", "BLUE"), 3);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 1), 3);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 0), 3);
+
+      // Round 4
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "BLUE"), 4);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Venti", "BLUE", "RED"), 4);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 1), 4);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 1), 4);
+
+      // Round 5
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "YELLOW"), 5);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Venti", "YELLOW", "GREEN"), 5);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 1), 5);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 0), 5);
+
+      // Round 6
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "GREEN", "RED"), 6);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("Venti", "RED", "YELLOW"), 6);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage(AI_NAME, 3), 6);
+      assertContainsAtRound(PRINT_OUTCOME_ROUND.getMessage("Venti", 0), 6);
+
+      // Game over messages
+      assertContains(PRINT_END_GAME.getMessage());
+      assertContains(PRINT_PLAYER_POINTS.getMessage("Venti", 2));
+      assertContains(PRINT_PLAYER_POINTS.getMessage(AI_NAME, 7));
+
+      assertContains(PRINT_WINNER_GAME.getMessage(AI_NAME));
+
+      // Error no game
+      assertContains(GAME_NOT_STARTED.getMessage());
     }
   }
 }

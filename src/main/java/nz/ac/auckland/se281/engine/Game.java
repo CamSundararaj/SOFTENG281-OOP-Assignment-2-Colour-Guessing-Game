@@ -59,7 +59,7 @@ public class Game {
 
   // Checks both inputted colours were actual colours
   private boolean hasInputtedValidColours(Colour choice, Colour guess) {
-    return ((choice != null) || (guess != null));
+    return ((choice != null) && (guess != null));
   }
 
   // Continues looping through user input until two valid colours are found for the choice colour
